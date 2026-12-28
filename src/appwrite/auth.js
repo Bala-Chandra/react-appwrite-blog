@@ -41,7 +41,7 @@ export class AuthService {
         return userAccount;
       }
     } catch (error) {
-      console.error("Error creating account:", error);
+      console.error("Error creating account: Create Account", error);
       throw error;
     }
   }
@@ -54,7 +54,7 @@ export class AuthService {
       });
       return session;
     } catch (error) {
-      console.error("Error logging in:", error);
+      console.error("Error logging in: Login", error);
       throw error;
     }
   }
@@ -66,7 +66,7 @@ export class AuthService {
       return user;
     } catch (error) {
       // Not logged in
-      console.error("Error getting current user:", error);
+      console.error("Error getting current user: Get Current User", error);
     }
     return null;
   }
@@ -74,7 +74,7 @@ export class AuthService {
     try {
       await this.account.deleteSessions();
     } catch (error) {
-      console.error("Error logging out:", error);
+      console.error("Error logging out: Logout", error);
       throw error;
     }
   }
