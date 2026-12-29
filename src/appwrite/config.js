@@ -113,13 +113,12 @@ export class Service {
         }
     }
 
-    async getFilePreview(fileId) {
+    getFilePreview(fileId) {
         try {
-            const filePreview = await this.storage.getFilePreview({
+            return this.storage.getFileView({
                 bucketId: conf.appwrite.bucketId,
                 fileId
             });
-            return filePreview;
         } catch (error) {
             console.error("Appwrite Error: getFilePreview:", error);
         }
