@@ -16,7 +16,7 @@ export class Service {
 
     async createPost({ title, slug, content, featuredImage, status, userId }) {
         try {
-            const post = await this.databases.createRow({
+            const post = await this.databases.createDocument({
                 databaseId: conf.appwrite.databaseId,
                 collectionId: conf.appwrite.collectionId,
                 documentId: slug,// or ID.unique(),
@@ -37,7 +37,7 @@ export class Service {
 
     async updatePost(slug, { title, content, featuredImage, status }) {
         try {
-            const post = await this.databases.updateRow(
+            const post = await this.databases.updateDocument(
                 conf.appwrite.databaseId,
                 conf.appwrite.collectionId,
                 slug,
@@ -56,7 +56,7 @@ export class Service {
 
     async deletePost(slug) {
         try {
-            await this.databases.deleteRow(
+            await this.databases.deleteDocument(
                 conf.appwrite.databaseId,
                 conf.appwrite.collectionId,
                 slug
@@ -69,7 +69,7 @@ export class Service {
 
     async getPost(slug) {
         try {
-            const post = await this.databases.getRow(
+            const post = await this.databases.getDocument(
                 conf.appwrite.databaseId,
                 conf.appwrite.collectionId,
                 slug
@@ -82,12 +82,12 @@ export class Service {
 
     async getPosts(queries = [Query.equal("status", "active")]) {
         try {
-            const posts = await this.databases.listRows(
+            const posts = await this.databases.listDocuments(
                 conf.appwrite.databaseId,
                 conf.appwrite.collectionId,
                 queries
             );
-            return posts.documents;
+            return posts;
         } catch (error) {
             console.error("Appwrite Error: getPosts:", error);
         }
