@@ -59,17 +59,20 @@ export class AuthService {
     }
   }
 
-  async getCurrentUser() {
-    try {
-      // Logged in
-      const user = await this.account.get();
-      return user;
-    } catch (error) {
-      // Not logged in
-      console.error("Error getting current user: Get Current User", error);
+  getCurrentUser() {
+    if (!this.pendingUser) {
+      this.pendingUser = this.account.get()
+        .catch((error) => {
+          if (error.code === 401) return null;
+          throw error;
+        })
+        .finally(() => {
+          this.pendingUser = null;
+        });
     }
-    return null;
+    return this.pendingUser;
   }
+
   async logout() {
     try {
       await this.account.deleteSessions();

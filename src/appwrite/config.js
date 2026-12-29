@@ -1,4 +1,4 @@
-import config from "../config.js";
+import conf from "../conf/conf.js";
 import { Client, Databases, ID, Storage, Query  } from "appwrite";
 
 export class Service {
@@ -8,8 +8,8 @@ export class Service {
 
     constructor() {
         this.client
-            .setEndpoint(config.appwrite.url)
-            .setProject(config.appwrite.projectId);
+            .setEndpoint(conf.appwrite.url)
+            .setProject(conf.appwrite.projectId);
         this.databases = new Databases(this.client);
         this.storage = new Storage(this.client);
     }
@@ -17,8 +17,8 @@ export class Service {
     async createPost({ title, slug, content, featuredImage, status, userId }) {
         try {
             const post = await this.databases.createRow({
-                databaseId: config.appwrite.databaseId,
-                collectionId: config.appwrite.collectionId,
+                databaseId: conf.appwrite.databaseId,
+                collectionId: conf.appwrite.collectionId,
                 documentId: slug,// or ID.unique(),
                 data: {
                     title,
@@ -38,9 +38,9 @@ export class Service {
     async updatePost(slug, { title, content, featuredImage, status }) {
         try {
             const post = await this.databases.updateRow(
-                config.appwrite.databaseId,
-                 config.appwrite.collectionId,
-                 slug,
+                conf.appwrite.databaseId,
+                conf.appwrite.collectionId,
+                slug,
                 {
                     title,
                     content,
@@ -57,8 +57,8 @@ export class Service {
     async deletePost(slug) {
         try {
             await this.databases.deleteRow(
-                config.appwrite.databaseId,
-                config.appwrite.collectionId,
+                conf.appwrite.databaseId,
+                conf.appwrite.collectionId,
                 slug
             );
             return true;
@@ -70,8 +70,8 @@ export class Service {
     async getPost(slug) {
         try {
             const post = await this.databases.getRow(
-                config.appwrite.databaseId,
-                config.appwrite.collectionId,
+                conf.appwrite.databaseId,
+                conf.appwrite.collectionId,
                 slug
             );
             return post;
@@ -83,8 +83,8 @@ export class Service {
     async getPosts(queries = [Query.equal("status", "active")]) {
         try {
             const posts = await this.databases.listRows(
-                config.appwrite.databaseId,
-                config.appwrite.collectionId,
+                conf.appwrite.databaseId,
+                conf.appwrite.collectionId,
                 queries
             );
             return posts.documents;
@@ -97,7 +97,7 @@ export class Service {
     async uploadFile(file) {
         try { 
             return await this.storage.createFile({
-                bucketId: config.appwrite.bucketId,
+                bucketId: conf.appwrite.bucketId,
                 fileId: ID.unique(),
                 file
         });
@@ -109,7 +109,7 @@ export class Service {
     async deleteFile(fileId) {
         try {
              await this.storage.deleteFile({
-                bucketId: config.appwrite.bucketId,
+                bucketId: conf.appwrite.bucketId,
                 fileId
             });
             return true;
@@ -121,7 +121,7 @@ export class Service {
     async getFilePreview(fileId) {
         try {
             const filePreview = await this.storage.getFilePreview({
-                bucketId: config.appwrite.bucketId,
+                bucketId: conf.appwrite.bucketId,
                 fileId
             });
             return filePreview;
