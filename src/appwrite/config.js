@@ -81,16 +81,11 @@ export class Service {
     }
 
     async getPosts(queries = [Query.equal("status", "active")]) {
-        try {
-            const posts = await this.databases.listDocuments(
-                conf.appwrite.databaseId,
-                conf.appwrite.collectionId,
-                queries
-            );
-            return posts;
-        } catch (error) {
-            console.error("Appwrite Error: getPosts:", error);
-        }
+        return this.databases.listDocuments({
+            databaseId: conf.appwrite.databaseId,
+            collectionId: conf.appwrite.collectionId,
+            queries
+        });
     }
 
     // file upload
