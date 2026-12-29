@@ -1,9 +1,9 @@
-import config from "../config.js";
+import conf from "./conf/conf.js";
 import { Client, Account, ID } from "appwrite";
 
 // const client = new Client()
-//     .setEndpoint(config.appwrite.url)
-//     .setProject(config.appwrite.projectId);
+//     .setEndpoint(conf.appwrite.url)
+//     .setProject(conf.appwrite.projectId);
 
 // const account = new Account(client);
 
@@ -20,8 +20,8 @@ export class AuthService {
 
   constructor() {
     this.client
-      .setEndpoint(config.appwrite.url)
-      .setProject(config.appwrite.projectId);
+      .setEndpoint(conf.appwrite.url)
+      .setProject(conf.appwrite.projectId);
 
     this.account = new Account(this.client);
   }
