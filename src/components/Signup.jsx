@@ -15,10 +15,11 @@ function Signup() {
     const create = async(data) => {
         setError("")
         try {
-            const userData = await authService.createAccount(data)
-            if (userData) {
+            const session = await authService.createAccount(data)
+            if (session) {
                 const userData = await authService.getCurrentUser()
-                if(userData) dispatch(login(userData));
+                if (!userData?.$id) throw new Error("Could not load your account. Please sign in again.")
+                dispatch(login({ userData }))
                 navigate("/")
             }
         } catch (error) {

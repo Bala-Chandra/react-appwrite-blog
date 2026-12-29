@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 export default function PostForm({ post }) {
-    const { register, handleSubmit, setValue, control, getValues } = useForm({
+    const { register, handleSubmit, setValue, control, getValues, setError, formState: { errors } } = useForm({
         defaultValues: {
             title: post?.title || "",
             slug: post?.$id || "",
@@ -19,6 +19,10 @@ export default function PostForm({ post }) {
     const userData = useSelector((state) => state.auth.userData);
 
     const submit = async (data) => {
+        if (!userData?.$id) {
+            setError("root.auth", { message: "Please sign in again before saving this post." });
+            return;
+        }
         if (post) {
             const file = data.image[0] ? await appwriteService.uploadFile(data.image[0]) : null;
 
@@ -62,6 +66,7 @@ export default function PostForm({ post }) {
 
     return (
         <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">
+            {errors.root?.auth && <p className="w-full text-red-600" role="alert">{errors.root.auth.message}</p>}
             <div className="w-2/3 px-2">
                 <Input
                     label="Title :"
